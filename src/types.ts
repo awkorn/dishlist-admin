@@ -95,3 +95,29 @@ export interface ReportDetailResponse {
   }>;
   legacyEvidence: boolean;
 }
+
+export type FeedbackCategory = "IDEA" | "PROBLEM" | "OTHER";
+export type FeedbackStatus = "NEW" | "READ" | "ARCHIVED";
+
+export interface FeedbackItem {
+  id: string;
+  message: string;
+  category: FeedbackCategory;
+  status: FeedbackStatus;
+  appVersion: string | null;
+  platform: string | null;
+  osVersion: string | null;
+  deviceModel: string | null;
+  createdAt: string;
+  readAt: string | null;
+  user: PersonSummary & { email: string };
+}
+
+export interface FeedbackListResponse {
+  feedback: FeedbackItem[];
+  nextCursor: string | null;
+}
+
+export interface FeedbackSummaryResponse {
+  counts: Record<FeedbackStatus, number>;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { FeedbackInbox } from "./components/FeedbackInbox";
 import { LoginPage } from "./components/LoginPage";
 import { ReportDetail } from "./components/ReportDetail";
 import { ReportQueue } from "./components/ReportQueue";
@@ -14,6 +15,7 @@ export function App() {
   const [accessDenied, setAccessDenied] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
+  const [section, setSection] = useState<"reports" | "feedback">("reports");
   const userId = session?.user.id ?? null;
 
   useEffect(() => {
@@ -79,14 +81,25 @@ export function App() {
     <div className="app-shell">
       <header className="topbar">
         <div>
-          <strong>DishList Safety</strong>
-          <span>24-hour review SLA</span>
+          <strong>DishList Admin</strong>
+          {/* Feedback is addressed to the team, so only admins see it. */}
+          {admin.role === "ADMIN" ? (
+            <nav className="section-tabs" aria-label="Sections">
+              <button className={section === "reports" ? "active" : ""} aria-current={section === "reports" ? "page" : undefined} onClick={() => setSection("reports")}>Reports</button>
+              <button className={section === "feedback" ? "active" : ""} aria-current={section === "feedback" ? "page" : undefined} onClick={() => setSection("feedback")}>Feedback</button>
+            </nav>
+          ) : (
+            <span>24-hour review SLA</span>
+          )}
         </div>
         <div>
           <span>{admin.email} · {admin.role}</span>
           <button className="text-button" onClick={() => void supabase.auth.signOut()}>Sign out</button>
         </div>
       </header>
+      {section === "feedback" && admin.role === "ADMIN" ? (
+        <FeedbackInbox />
+      ) : (
       <div className="workspace">
         <ReportQueue
           selectedId={selectedId}
@@ -109,6 +122,7 @@ export function App() {
           </main>
         )}
       </div>
+      )}
     </div>
   );
 }
