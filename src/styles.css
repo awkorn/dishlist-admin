@@ -166,3 +166,52 @@ pre {
   .detail { overflow: visible; padding: 24px 16px 60px; }
   .metadata-grid { grid-template-columns: 1fr; }
 }
+
+/* Sections (Reports | Feedback) in the top bar, admins only. */
+.section-tabs { display: flex; gap: 4px; margin-left: 8px; }
+.section-tabs button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  color: #c9d8d0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+}
+.section-tabs button.active { color: #243b31; background: #e8eee9; }
+
+/* Feedback inbox */
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 16px 14px; }
+.segmented button {
+  padding: 8px;
+  border: 1px solid #cfd4cf;
+  border-radius: 8px;
+  color: #49535d;
+  background: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+.segmented button.active { border-color: #2f6f53; color: white; background: #2f6f53; }
+.report-row.unread strong::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #2f6f53;
+  vertical-align: 1px;
+}
+.feedback-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #3d4a43;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.feedback-message { margin: 0; font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.category-idea { color: #315e88; background: #e7f0fa; }
+.category-problem { color: #8a4b17; background: #fff0d9; }
+.category-other { color: #5f6368; background: #eceeef; }
+.button-link { display: inline-flex; align-items: center; padding: 10px 15px; border-radius: 8px; font-weight: 800; text-decoration: none; }
+.primary-link { color: white; background: #2f6f53; }
