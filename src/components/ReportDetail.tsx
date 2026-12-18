@@ -114,8 +114,11 @@ export function ReportDetail({ reportId, role, onChanged }: ReportDetailProps) {
   const targetIsRemoved =
     target?.status === "SUSPENDED" || target?.moderationState === "HIDDEN";
   const ownerIsSuspended = targetOwner?.status === "SUSPENDED";
-  const { photoLinks, ...currentTarget } = target ?? {};
+  const { photoLinks, photoUrl, ...currentTarget } = target ?? {};
   const memoryPhotos = Array.isArray(photoLinks) ? (photoLinks as MemoryPhotoLink[]) : [];
+  // A reported photo from a recipe's Photos section. Private ones are
+  // signed links that expire.
+  const reportedPhotoUrl = typeof photoUrl === "string" ? photoUrl : null;
 
   return (
     <main className="detail">
@@ -158,6 +161,20 @@ export function ReportDetail({ reportId, role, onChanged }: ReportDetailProps) {
                 <img src={photo.thumbUrl} alt="Reported memory photo" />
               </a>
             ))}
+          </div>
+        </section>
+      )}
+
+      {report.targetType === "PHOTO" && reportedPhotoUrl && (
+        <section className="card">
+          <h2>Reported photo</h2>
+          {currentTarget.audience === "CIRCLE" && (
+            <p className="hint">Private photo. This link expires after an hour; reload to refresh it.</p>
+          )}
+          <div className="photo-grid">
+            <a href={reportedPhotoUrl} target="_blank" rel="noreferrer">
+              <img src={reportedPhotoUrl} alt="Reported recipe photo" />
+            </a>
           </div>
         </section>
       )}

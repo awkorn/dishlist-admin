@@ -91,6 +91,7 @@ export function ReportQueue({
             <option value="DISHLIST">DishList</option>
             <option value="RECIPE">Recipe</option>
             <option value="MEMORY">Memory</option>
+            <option value="PHOTO">Photo</option>
           </select>
         </label>
         <label>

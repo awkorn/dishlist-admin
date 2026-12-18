@@ -121,6 +121,26 @@ describe("ReportDetail", () => {
     expect(screen.getByRole("button", { name: "Hide content" })).toBeTruthy();
   });
 
+  it("shows a reported recipe photo and says when it's private", async () => {
+    vi.mocked(apiFetch).mockResolvedValue({
+      ...detail,
+      report: { ...detail.report, targetType: "PHOTO", targetId: "photo-1" },
+      target: {
+        id: "photo-1",
+        audience: "CIRCLE",
+        moderationState: "VISIBLE",
+        uploaderId: "user-2",
+        photoUrl: "https://signed/photo",
+      },
+    });
+    render(<ReportDetail reportId="report-1" role="MODERATOR" onChanged={vi.fn()} />);
+
+    const photo = await screen.findByRole("img", { name: "Reported recipe photo" });
+    expect(photo.getAttribute("src")).toBe("https://signed/photo");
+    expect(screen.getByText(/Private photo/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Hide content" })).toBeTruthy();
+  });
+
   it("ignores a slow response for a report that is no longer selected", async () => {
     let finishFirst!: (value: ReportDetailResponse) => void;
     vi.mocked(apiFetch)
