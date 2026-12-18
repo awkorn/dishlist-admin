@@ -6,7 +6,7 @@ export type ReportReason =
   | "SPAM"
   | "COPYRIGHT"
   | "OTHER";
-export type TargetType = "USER" | "DISHLIST" | "RECIPE" | "MEMORY";
+export type TargetType = "USER" | "DISHLIST" | "RECIPE" | "MEMORY" | "PHOTO";
 
 /** A memory photo with a short-lived signed link (memory photos are private). */
 export interface MemoryPhotoLink {
